@@ -18,6 +18,17 @@ Substantive rules live in versioned engineering docs, not in scattered chat logs
 - Canonical engineering principles, standards, and style are written down once and shared by humans and agents.
 - Agent-harness configuration files carry only harness-specific content and project-specific quirks; they defer to the canonical engineering docs.
 - When a rule applies across projects, it lives in the cross-project layer. When it applies only to one project, it lives with that project.
+- Architectural decisions and trade-offs belong in durable project docs. Do not leave rationale trapped only in chat history.
+- Do not prescribe one global decision-record path; project-specific doc shapes stay project-specific.
+
+## Shared domain language
+
+Use established project terminology. Names should preserve meaning across code, tests, docs, and conversation.
+
+- Do not invent synonyms for known domain concepts.
+- If terminology is unclear, clarify it or document it in the project layer.
+- Prefer names that domain experts and maintainers already use over implementation-shaped labels.
+- When a new term is necessary, introduce it deliberately and connect it to the project's existing language.
 
 ## Design-First
 
@@ -43,6 +54,15 @@ Build for composability.
 - Clean boundaries between product code and shared/reusable code.
 - Pure domain logic in the core; infrastructure (I/O, transport, storage, time, randomness) at the edges.
 
+## Deep modules
+
+Prefer small stable interfaces that hide meaningful complexity.
+
+- A module earns its name when it concentrates behavior, invariants, and failure handling behind a simpler public contract.
+- Avoid shallow wrappers that add names without reducing cognitive load.
+- Use the deletion test: if deleting a module only moves the same complexity into callers, the module is not deep enough.
+- Interfaces include invariants, ordering, error modes, and configuration expectations — not just type signatures.
+
 ## Composition at the boundary, functional core underneath
 
 User-facing surfaces should read as composition; state and decisions should behave like functional data.
@@ -65,6 +85,8 @@ Shared code does not reach into product code. Reusability is a property right no
 
 Test what you ship by exercising the actual contract, not a stand-in.
 
+- Tests verify externally observable behavior through public contracts.
+- Avoid tests coupled primarily to private implementation shape.
 - No `Mock*` / `Stub*` / `Fake*` classes in production or test code.
 - Test doubles are real implementations with configurable behavior — outcome, delay, error mode, seed data, exit code.
 - Configurability replaces faux-ness as the marker of a test seam.

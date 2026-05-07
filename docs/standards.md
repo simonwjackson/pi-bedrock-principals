@@ -17,9 +17,18 @@ Reusable layers must not depend on product-specific code.
 - No barrel exports / re-export indexes, except explicitly documented package or module entrypoints that define a public import surface.
 - One alias per layer. Do not introduce ad-hoc aliases (`~/*`, `#/*`, `$/*`, `@/*`) just to avoid relative paths.
 
+## Module depth
+
+- Prefer deep modules: small stable interfaces that hide meaningful behavior, invariants, and failure handling.
+- Avoid shallow wrappers that add names without reducing caller knowledge.
+- A seam is justified when it improves locality, testability through public contracts, or supports multiple real adapters.
+- Do not add abstractions only because a future second implementation might exist.
+
 ## Testing posture
 
 - Tests exercise real implementations of contracts with deterministic configuration.
+- Tests verify externally observable behavior through public contracts, not private implementation shape.
+- Prefer behavior names and assertions that survive refactors.
 - No `Mock*` / `Stub*` / `Fake*` classes in test or production code.
 - Use real subprocesses with controlled exit codes; real filesystem in temp directories; real in-process servers where feasible. The "fakeness" is in the configuration, not the type name.
 - Test fixtures expose configurable knobs (`behavior`, `seed`, `exitCode`, `delayMs`, `errorKind`, …) on real implementations.
@@ -64,6 +73,8 @@ Composition shows views; functional data models state.
 - Sensitive data is never stored in client-accessible storage. Non-sensitive local preferences may use it when documented at the storage seam.
 - When extracting parts from time values that originated as UTC (e.g. ISO date strings), use UTC accessors. Local-time accessors produce locale-dependent results and silent bugs.
 - Use the project's structured logger, not `print` / `console.log` / `puts`, in runtime code. Direct stdout writes are reserved for CLIs whose contract is "write to stdout".
+- Use established project terminology. If terminology is unclear, clarify or document it in the project layer before spreading a new synonym.
+- Record non-obvious architectural decisions and trade-offs in durable project docs, following the project's own documentation shape.
 
 ## Verification
 
