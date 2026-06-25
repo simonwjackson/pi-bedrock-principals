@@ -65,6 +65,8 @@ Composition shows views; functional data models state.
 - Selection helpers return an explicit `Maybe`/`Option`/sentinel-free type, not `null` / `undefined` payloads.
 - Keep conversion and selection helpers pure and covered by unit tests.
 - Call sites should not be dominated by render-prop chains, fluent async-state builders, or presenter-level `switch` statements. Those belong behind a domain boundary.
+- The set of cases a model can be in is part of the model — a single source of truth. Anything that enumerates those cases (previews, galleries, tests, docs) reads the list from the model; it never maintains a separate hand-written copy of the states.
+- A state worth reviewing belongs in the model or its inputs, where it can be enumerated and reproduced — not in private mutable variables a reader cannot see or seed.
 
 ## API contracts
 
