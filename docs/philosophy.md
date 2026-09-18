@@ -44,6 +44,10 @@ Do not ship something merely because it builds, compiles, or "looks right".
 
 - Surface and challenge assumptions about inputs, environment, and callers.
 - Prefer the minimum code that solves the stated problem.
+- Before adding code, check whether existing code, the standard library, the native platform, or an installed dependency already solves the problem.
+- If a simpler option changes scope or observable behavior, state the option, its cost, and its limitation. Do not silently substitute it.
+- Measure minimality by total complexity and ownership cost, not by line count or file count.
+- Minimal implementation never removes required validation, error handling, security, accessibility, or verification.
 - Verify behavior with a real command, real input, or real test — not by inspection alone.
 
 ## Systems Thinking

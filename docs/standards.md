@@ -23,6 +23,10 @@ Reusable layers must not depend on product-specific code.
 - Avoid shallow wrappers that add names without reducing caller knowledge.
 - A seam is justified when it improves locality, testability through public contracts, or supports multiple real adapters.
 - Do not add abstractions only because a future second implementation might exist.
+- Search for an existing project implementation or established pattern before adding a new one.
+- Prefer standard-library and native-platform capabilities when they satisfy the same public contract.
+- Use an installed dependency when it reduces total ownership cost without weakening the project's runtime model or boundaries.
+- Do not add a dependency only to avoid a small amount of clear local code.
 - When one orchestration module owns record storage, event replay, fanout, derived projections, and snapshot publication, extract the aggregate state table behind a public contract before adding more lifecycle behavior.
 - Keep interaction control separate from render composition once focus, overlays, hotkeys, or draft state have ordering rules. Input precedence is behavior with a contract, not incidental branch order in a view root.
 - Put reconciliation behind its own seam when streamed updates must preserve identity, suppress duplicates, or merge partial events. The public contract is the observable ordered output, not the private diff mechanics.
@@ -86,6 +90,7 @@ Composition shows views; functional data models state.
 
 Behavioral changes must be verified with a real command or test. The exact commands are project-specific.
 
+- Keep verification proportional to behavior and risk. A small implementation does not remove the need to verify its public contract.
 - Run the project's typechecker / static analyzer across the relevant scope (whole-repo when path aliases are involved).
 - Run unit tests.
 - Run end-to-end, integration, or visual tests when the change touches user-facing behavior.
